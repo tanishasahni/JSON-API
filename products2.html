@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!-- load jQuery -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <style>
+    body {
+      font-family: Verdana, sans-serif;
+      background-color: #ffffff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #7b3f00;
+    }
+
+    button {
+      background-color: #c0392b;
+      color: #ffffff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #a93226;
+    }
+
+    /* Add HTML markup and CSS */
+    .product {
+      background-color: #ffffff;
+      border: 2px solid #d9d9d9;
+      border-left: 5px solid #c0392b;
+      padding: 15px;
+      margin: 15px auto;
+      border-radius: 5px;
+      max-width: 500px;
+      text-align: left;
+    }
+
+    .product h2 {
+      color: #7b3f00;
+      margin: 0 0 8px 0;
+    }
+
+    .price {
+      color: #047e04;
+      font-weight: bold;
+    }
+
+    .categories {
+      color: #777777;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Kitchen Products</h1>
+
+  <!-- Button -->
+  <button onclick="loadProducts()">Load Products</button>
+
+  <!-- Div section with an id of result -->
+  <div id="result"></div>
+
+  <script>
+
+    function loadProducts() {
+
+      // Read the data from products.json using $.get()
+      $.get("products.json", function(data) {
+
+        // Convert data to an object if needed
+        if (typeof data === "string") {
+            var products = JSON.parse(data);
+        } else {
+            var products = data;
+        }
+
+        var html = "";
+
+        for (var i = 0; i < products.length; i++) {
+
+          var p = products[i];
+
+          // Display the JSON object on the page and extract each of the individual elements
+          html += "<div class='product'>";
+          //extract name
+          html += "<h2>" + p.name + "</h2>";
+          // extract description
+          html += "<p>" + p.description + "</p>";
+          // extract price
+          html += "<p class='price'>Price: $" + p.price + "</p>";
+          // extract categories
+          html += "<p class='categories'>Categories: " + p.categories.join(", ") + "</p>";
+          html += "</div>";
+
+        }
+
+        // innerHTML
+        document.getElementById("result").innerHTML = html;
+
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>

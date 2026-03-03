@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: Verdana, sans-serif;
+      background-color: #ffffff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #7b3f00;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #d9d9d9;
+      border-radius: 5px;
+      margin-right: 10px;
+      font-family: Verdana, sans-serif;
+      width: 200px;
+    }
+
+    button {
+      background-color: #c0392b;
+      color: #ffffff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #a93226;
+    }
+
+    /* Recipe results style */
+    .recipe {
+      background-color: #ffffff;
+      border: 2px solid #d9d9d9;
+      border-left: 5px solid #c0392b;
+      padding: 15px;
+      margin: 15px auto;
+      border-radius: 5px;
+      max-width: 500px;
+      text-align: left;
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .recipe img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .recipe h2 {
+      color: #7b3f00;
+      margin: 0 0 8px 0;
+      font-size: 16px;
+    }
+
+    .recipe a {
+      color: #c0392b;
+      font-size: 14px;
+    }
+
+    /* About section style */
+    .about {
+      background-color: #ffffff;
+      border: 2px solid #d9d9d9;
+      border-left: 5px solid #c0392b;
+      padding: 20px;
+      margin: 40px auto;
+      border-radius: 5px;
+      max-width: 500px;
+      text-align: left;
+    }
+
+    .about h2 {
+      color: #7b3f00;
+      margin-bottom: 15px;
+    }
+
+    .about p {
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Search for Recipes</h1>
+  <p>Type an ingredient and click the button to find recipes.</p>
+
+  <!-- Parameter for the API, user types an ingredient here -->
+  <input type="text" id="ingredientInput" placeholder="e.g. chicken" />
+  <button onclick="findRecipes()">Search</button>
+
+  <p id="status"></p>
+
+  <!-- Results -->
+  <div id="result"></div>
+
+  <!-- About The API -->
+  <div class="about">
+    <h2>About The API</h2>
+
+    <p>I used TheMealDB API. It is a free, open database of recipes from around the world.
+    I used it because it is free, returns JSON data, works with a GET request, and requires an ingredient as the parameter. 
+    It also fits the kitchen theme.</p>
+
+    <p>I found it at: <a href="https://www.themealdb.com/api.php" target="_blank">https://www.themealdb.com/api.php</a></p>
+
+    <p>The API requires an ingredient name using the parameter "i" in the query string.
+    For example: <br><code>https://www.themealdb.com/api/json/v1/1/filter.php?i=chicken</code><br>
+    Whatever the user types in the input box gets added to the end of that URL.</p>
+
+    <p> This API would be useful in a cooking app where a user types an ingredient they have and the app suggests recipes they can make with it.</p>
+  </div>
+
+  <script>
+
+    function findRecipes() {
+
+      // Get what the user typed in the input box
+      var ingredient = document.getElementById("ingredientInput").value;
+
+      // If the input is empty, tell the user
+      if (ingredient === "") {
+        document.getElementById("status").innerHTML = "Please type an ingredient first.";
+        return;
+      }
+
+      document.getElementById("status").innerHTML = "Loading...";
+      document.getElementById("result").innerHTML = "";
+
+      // Add ingredient parameter
+      var url = "https://www.themealdb.com/api/json/v1/1/filter.php?i=" + ingredient;
+
+      // GET request
+      fetch(url)
+        .then(function(response) {
+          // Convert the response to JSON
+          return response.json();
+        })
+        .then(function(data) {
+
+          // If no meals found, tell the user
+          if (data.meals === null) {
+            document.getElementById("status").innerHTML = "No recipes found for: " + ingredient;
+            return;
+          }
+
+          // Tell the user how many recipes were found
+          document.getElementById("status").innerHTML = "Found " + data.meals.length + " recipes!";
+
+          var html = "";
+
+          // Loop through each meal and create a result for it
+          for (var i = 0; i < data.meals.length; i++) {
+            var meal = data.meals[i];
+
+            html += "<div class='recipe'>";
+            html += "<img src='" + meal.strMealThumb + "/preview' alt='" + meal.strMeal + "'>";
+            html += "<div>";
+            html += "<h2>" + meal.strMeal + "</h2>";
+            html += "<a href='https://www.themealdb.com/meal/" + meal.idMeal + "' target='_blank'>View Recipe</a>";
+            html += "</div>";
+            html += "</div>";
+
+          }
+
+          // Display all the recipes in the result div
+          document.getElementById("result").innerHTML = html;
+
+        });
+
+    }
+
+  </script>
+
+</body>
+</html>

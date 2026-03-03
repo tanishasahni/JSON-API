@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Cast Iron Skillet",
+    "description": "A durable, 12-inch skillet great for frying, searing, and baking",
+    "price": 34.99,
+    "categories": ["cookware", "bakeware"]
+  },
+  {
+    "name": "Tongs",
+    "description": "12-inch stainless steel tongs for flipping and grabbing food",
+    "price": 9.99,
+    "categories": ["tools", "grilling"]
+  },
+  {
+    "name": "Chef's Knife",
+    "description": "An 8-inch stainless steel knife for chopping, slicing, and dicing",
+    "price": 49.99,
+    "categories": ["cutlery", "tools"]
+  },
+  {
+    "name": "Stand Mixer",
+    "description": "A 5-quart electric mixer great for baking dough and batter",
+    "price": 349.99,
+    "categories": ["appliances", "bakeware"]
+  },
+  {
+    "name": "Wood Cutting Board",
+    "description": "A large 18x12 inch wooden cutting board with a groove to catch scraps",
+    "price": 14.99,
+    "categories": ["tools", "prep"]
+  },
+  {
+    "name": "Food Thermometer",
+    "description": "A digital thermometer that reads food temperature accurately",
+    "price": 11.99,
+    "categories": ["tools", "prep"]
+  },
+  {
+    "name": "Can Opener",
+    "description": "A sturdy can opener with a comfortable rubber grip handle",
+    "price": 8.99,
+    "categories": ["tools", "prep"]
+  },
+  {
+    "name": "Measuring Cups",
+    "description": "A set of 5 stainless steel measuring cups from 1/4 cup to 1 cup",
+    "price": 12.99,
+    "categories": ["bakeware", "prep"]
+  },
+  {
+    "name": "Dutch Oven",
+    "description": "A 6-quart cast iron pot great for soups and stews",
+    "price": 169.99,
+    "categories": ["cookware", "bakeware"]
+  },
+  {
+    "name": "Stainless Steel Mixing Bowls",
+    "description": "A set of 5 nesting bowls ranging from 1 to 8 quarts with lids",
+    "price": 39.99,
+    "categories": ["bakeware", "prep"]
+  }
+]

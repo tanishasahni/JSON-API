@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!-- load jQuery -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <style>
+    body {
+      font-family: Verdana, sans-serif;
+      background-color: #ffffff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #7b3f00;
+    }
+
+    select {
+      padding: 10px;
+      font-size: 16px;
+      border: 2px solid #d9d9d9;
+      border-radius: 5px;
+      margin-right: 10px;
+      font-family: Verdana, sans-serif;
+    }
+
+    button {
+      background-color: #c0392b;
+      color: #ffffff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #a93226;
+    }
+
+    .product-name {
+      background-color: #ffffff;
+      border: 2px solid #d9d9d9;
+      border-left: 5px solid #c0392b;
+      padding: 15px;
+      margin: 15px auto;
+      border-radius: 5px;
+      max-width: 500px;
+      text-align: left;
+      color: #7b3f00;
+      font-weight: bold;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Kitchen Products</h1>
+
+  <!-- Drop-down for categories -->
+  <select id="categoryDropdown">
+    <option value="">Select a Category</option>
+  </select>
+
+  <!-- Filter button -->
+  <button onclick="filterProducts()">Filter</button>
+
+  <!-- Div section with an id of result -->
+  <div id="result"></div>
+
+  <script>
+
+    // Store all products so the filter function can use them
+    var allProducts = [];
+
+    // Read the JSON file
+    $.get("products.json", function(data) {
+
+    // Convert data to an object if needed
+    if (typeof data === "string") {
+      allProducts = JSON.parse(data);
+    } else {
+      allProducts = data;
+    }
+
+      // Get all categories from the data
+      var categories = [];
+
+      for (var i = 0; i < allProducts.length; i++) {
+        var product = allProducts[i];
+
+        for (var j = 0; j < product.categories.length; j++) {
+          var cat = product.categories[j];
+
+          // Only add the category if it is not already in the list
+          if (categories.indexOf(cat) === -1) {
+            categories.push(cat);
+          }
+        }
+      }
+
+      // Add each category as an option in the dropdown
+      var dropdown = document.getElementById("categoryDropdown");
+
+      for (var k = 0; k < categories.length; k++) {
+        dropdown.innerHTML += "<option value='" + categories[k] + "'>" + categories[k] + "</option>";
+      }
+
+    });
+
+
+    function filterProducts() {
+
+      // Get the category the user selected
+      var selected = document.getElementById("categoryDropdown").value;
+
+      // If nothing was selected, tell the user
+      if (selected === "") {
+        document.getElementById("result").innerHTML = "<p>Select a category.</p>";
+        return;
+      }
+
+      var html = "";
+
+      // Loop through all products and show the ones that match
+      for (var i = 0; i < allProducts.length; i++) {
+        var product = allProducts[i];
+
+        // Check if this product belongs to the selected category
+        if (product.categories.indexOf(selected) !== -1) {
+
+          // Only display the product name
+          html += "<div class='product-name'>" + product.name + "</div>";
+
+        }
+      }
+
+      // Use innerHTML to put the results in the result div
+      document.getElementById("result").innerHTML = html;
+
+    }
+
+  </script>
+
+</body>
+</html>
